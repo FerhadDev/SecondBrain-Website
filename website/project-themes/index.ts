@@ -4,9 +4,11 @@ import { BlueDiary } from "./BlueDiary"
 import { KingsCourt } from "./KingsCourt"
 import { Tengri } from "./Tengri"
 import { LucidSpace } from "./LucidSpace"
+import { Redactor } from "./Redactor"
 
 // A presentation registry only: it cannot create pages or override sync/publication rules.
 const themes: Record<string, { className: string; Component: ComponentType<ProjectThemeProps> }> = {
+  "brain/projects/team/redactor": { className: "redactor-shell", Component: Redactor },
   "brain/projects/game-jam/lucid-space": { className: "lucid-space-shell", Component: LucidSpace },
   "brain/projects/game-jam/tengri": { className: "tengri-shell", Component: Tengri },
   "brain/projects/game-jam/are-you-king-enough": {
@@ -30,6 +32,7 @@ export function projectTheme(file: ProjectThemeProps["fileData"]) {
   )
     return undefined
   const ids: Record<string, string> = {
+    redactor: "brain/projects/team/redactor",
     "lucid-space": "brain/projects/game-jam/lucid-space",
     tengri: "brain/projects/game-jam/tengri",
     "blue-diary": "brain/projects/team/blue-diary",

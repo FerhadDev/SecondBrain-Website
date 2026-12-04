@@ -76,6 +76,7 @@ export function validateProject(fm) {
       "completed",
       "paused",
       "stopped",
+      "development stopped",
       "discontinued",
       "archived",
       "draft",

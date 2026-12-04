@@ -1,0 +1,76 @@
+.redactor-shell {
+  background: radial-gradient(ellipse at 80% 10%, #60402633, transparent 55%), #17130f;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  .portfolio-nav { border-color: #66513b; }
+  .portfolio-nav a { color: #d8c5a2; }
+}
+.redactor {
+  color: #ddcdb5;
+  font: 15px/1.8 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 32px 0 64px;
+  h1, h2, h3 { font-family: inherit; }
+  h1 { color: #f1e1c0; font-size: clamp(44px, 6vw, 80px); margin: 12px 0 20px; letter-spacing: -.04em; line-height: 1.1; }
+  h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 24px; line-height: 1.3; color: inherit; }
+  h3 { font-size: 18px; color: inherit; }
+  p { margin: 0 0 20px; }
+  a { color: #e6c58d; }
+  a:hover { color: #fff0cc; }
+  a:focus-visible { outline: 2px solid #d7ae66; outline-offset: 5px; }
+  figure { margin: 0; min-width: 0; border: 1px solid #816346; background: #211912; }
+  img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; image-rendering: pixelated; }
+  figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 16px; font-size: 11px; color: #d4bd96; }
+  li { margin: 8px 0; }
+  ul { padding-left: 20px; }
+  section { scroll-margin-top: 24px; }
+}
+.redactor-topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.redactor-hero { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 36px; padding: 56px 0; }
+.redactor-kicker { font: 11px/1.6 ui-monospace, Consolas, monospace; letter-spacing: 1.5px; color: #c9a56a; text-transform: uppercase; }
+.redactor-labels { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.redactor-labels span { padding: 5px 10px; border: 1px solid #755d41; font-size: 12px; }
+.redactor-labels span:last-child { border-color: #b36b59; color: #e5b1a0; }
+.redactor .redactor-button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border: 1px solid #b58264; background: #602c26; color: #f5dfc4; }
+.redactor-button:hover { background: #7d3c30; }
+.redactor-hero-art { box-shadow: 5px 5px 0 #302217; }
+.redactor-section-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 18px 0; border-block: 1px solid #66513b; }
+.redactor-section-nav a { padding: 6px 0; font-size: 12px; }
+.redactor-paper, .redactor-file { padding: 36px; margin: 28px 0; min-width: 0; border: 1px solid #6d563f; }
+.redactor-paper {
+  // Quartz assigns text colors directly via these variables rather than inheritance.
+  --darkgray: #302116;
+  --dark: #302116;
+  --secondary: #632b20;
+  color: #302116;
+  background: repeating-linear-gradient(0deg, #ffffff04 0 2px, #573b2010 2px 3px), #d8c6a0;
+  box-shadow: inset 0 0 0 6px #c8b38b, inset 0 0 0 7px #70543855;
+  .redactor-kicker { color: #5c3e23; }
+  .redactor-note { color: #503c2b; border-color: #8e3931; }
+  a { color: #632b20; text-decoration: underline; background-color: transparent; }
+  a:hover { color: #302116; }
+  a:focus-visible { outline-color: #632b20; }
+}
+.redactor-file { background: #241c16; }
+.redactor .redactor-note { font-size: 13px; border-left: 3px solid #a45745; padding-left: 16px; }
+.redactor-iteration { padding: 4px 0 4px 20px; border-left: 1px solid #a98a56; margin: 24px 0; }
+.redactor-contribution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.redactor-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.redactor-gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.redactor-gallery a, .redactor-hero-art a { display: block; }
+.redactor-gallery a:hover { box-shadow: 0 0 0 2px #c9a56a; }
+.redactor-video { margin-top: 32px; }
+.redactor-video video { width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #100c09; display: block; margin-bottom: 16px; }
+@media (max-width: 900px) {
+  .redactor-hero { grid-template-columns: 1fr; gap: 24px; }
+  .redactor-contribution-grid { grid-template-columns: 1fr; gap: 12px; }
+  .redactor-shell {
+    .portfolio-nav { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 16px; }
+    .portfolio-nav nav { grid-column: 1 / -1; width: auto; justify-content: flex-start; gap: 12px 18px; }
+    .portfolio-search { grid-column: 2; grid-row: 1; }
+  }
+}
+@media (max-width: 600px) {
+  .redactor-paper, .redactor-file { padding: 24px; }
+  .redactor-gallery { grid-template-columns: 1fr; }
+  .redactor { font-size: 14px; }
+  .redactor-hero { padding: 36px 0; }
+}

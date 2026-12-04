@@ -11,6 +11,26 @@ const unavailableText =
 
 export function preparePublicPresentation(tree: Root, file: VFile) {
   if (file.data.frontmatter?.visibility !== "public") return
+  // Redactor's source includes authoring prompts. Keep them out of HTML/search,
+  // while leaving the sync-managed Public note and its documented facts intact.
+  if (file.data.frontmatter.project_id === "redactor" || file.data.slug === "brain/projects/team/redactor") {
+    let internal = false
+    tree.children = tree.children.filter((node) => {
+      if (node.type === "element" && node.tagName === "h2")
+        internal = /^Information still needed$/i.test(nodeText(node).trim())
+      return !internal
+    })
+    const clean = (node: Root | Element) => {
+      node.children = node.children.filter((child) => {
+        if (child.type !== "element") return true
+        if (["li", "p"].includes(child.tagName) && /\[TO FILL:|availability prompts below/i.test(nodeText(child))) return false
+        clean(child)
+        return true
+      })
+    }
+    clean(tree)
+    file.data.text = tree.children.map(nodeText).join("\n")
+  }
   // ContentIndex carries tags, not arbitrary frontmatter: preserve semantic categories there.
   const fm = file.data.frontmatter
   const kind = String(fm.type).toLowerCase(),

@@ -1,4 +1,11 @@
 {
+  "Projects/Team/Redactor.md": {
+    "project_id": "redactor",
+    "title": "Redactor",
+    "type": "project",
+    "visibility": "public",
+    "cover": "Projects/Team/Attachments/Pasted image 20261204165656.png"
+  },
   "Projects/Game-Jam/Lucid Space.md": {
     "project_id": "lucid-space",
     "title": "Lucid Space",
